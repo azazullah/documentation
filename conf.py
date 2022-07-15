@@ -81,6 +81,8 @@ else:
     odoo_dir = odoo_sources_dirs[0].resolve()
     sys.path.insert(0, str(odoo_dir))
     from odoo import release as odoo_release  # Don't collide with Sphinx's 'release' config option
+import utils.transport
+import utils.session
     odoo_version = odoo_release.version if 'alpha' not in odoo_release.version else 'master'
     if release != odoo_version:
         _logger.warning(
